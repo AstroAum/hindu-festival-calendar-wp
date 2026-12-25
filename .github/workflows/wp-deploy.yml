@@ -1,0 +1,20 @@
+# Publishes the plugin to WordPress.org (slug astroaum-hindu-festival-calendar) when a version tag is pushed,
+# or by hand from the Actions tab. The SVN username and password live in this repository's Actions secrets
+# (SVN_USERNAME, SVN_PASSWORD) — never in the code.
+name: Deploy to WordPress.org
+on:
+  push:
+    tags: ['*']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: WordPress plugin deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: astroaum-hindu-festival-calendar
+          VERSION: 1.0.0
