@@ -1,4 +1,4 @@
-=== Hindu Festival Calendar by AstroAum ===
+=== AstroAum Hindu Festival Calendar ===
 Contributors: astroaum
 Tags: hindu calendar, panchang, diwali, festivals, temple
 Requires at least: 5.8
